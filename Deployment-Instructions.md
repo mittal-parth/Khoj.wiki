@@ -52,4 +52,12 @@ pm2 startup | sudo bash
 
 echo "✅ Deployment complete."
 
+# To check pm2 processes
+# pm2 list
+# pm2 logs khoj-backend
+
+# To stop
+# pm2 stop all
+# pm2 stop <app_name_or_id>
+# pm2 delete <app_name_or_id>
 ```
