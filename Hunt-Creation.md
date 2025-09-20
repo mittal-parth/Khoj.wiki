@@ -6,20 +6,20 @@ You can create new hunts by going to `hunt/create` and filling out the form.
 
 <img width="1280" height="720" alt="Khoj Create Hunt Guide" src="https://github.com/user-attachments/assets/8ff6198e-0308-4231-b1ff-98bb79834124" />
 
-1. Choose the right network (currently supports Base and Polkadot Moonbeam)
+1. Choose the right network (currently supports Moonbase Alpha, Passet Hub (unstable) and Base). Moonbase Alpha recommended.
 2. Enter the hunt details like - name, description, start/end time, theme, etc.
-3. Check the "Teams Enabled" checkbox if you want to enable Teams
+3. Check the "Teams Enabled" checkbox if you want to enable Teams.
 3.1 If teams are enabled, enter the max team size
-4. Add a clue by adding a description of an answer, and the coordinates of the clue
-5. Once all clues are added, add an NFT Image for the hunt
-6. Click on the "Create Hunt" button
+4. Add a clue by adding a description of an answer, and the coordinates of the clue.
+5. Once all clues are added, add an NFT Image for the hunt.
+6. Click on the "Create Hunt" button and proceed with signing the transaction.
 
 You have successfully created a hunt.
 
 
 
 
-## 📝 Creating a Hunt via Remix
+## 📝 Creating a Hunt via Remix (deprecated, not recommended)
 
 You can create a new hunt directly on-chain using the [Remix IDE](https://remix.ethereum.org/) and the `Khoj.sol` smart contract. This is useful for admins or sponsors who want to launch a new treasure hunt with custom parameters.
 
@@ -55,4 +55,4 @@ Here is an example hunt you can create:
 4. Click `transact` to create the hunt. The transaction will return a new `huntId`.
 
 ### Step 4: Verify the Hunt
-- Use the `getAllHunts` or `getHu
+- Use the `getAllHunts` or `getHunt`.
