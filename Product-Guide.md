@@ -50,16 +50,14 @@ You have now successfully created a hunt!
     - `Ended`: The hunt happened in the past is no longer accepting registrations.
 5. Register for a hunt by clicking on the `Register` button.
 
+
+
+
 <table align="center">
   <tr>
     <td align="center">
-      <img width="200" alt="Hunts" src="https://github.com/user-attachments/assets/8d0553e1-3831-4c39-b012-f706e54cda67" />
-      <br>
-      <sub><i>Discover Hunts</i></sub>
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/03c124d4-5a38-4469-b909-191e9a282c7d" width="200"><br>
-      <sub><i>Hunt States</i></sub>
+      <img src="https://github.com/user-attachments/assets/cf4b7f8c-8458-42c3-92e2-a51e9f79f3a7" width="200"><br>
+      <sub><i>Hunts</i></sub>
     </td>
   </tr>
 </table>
@@ -75,15 +73,6 @@ You have now successfully created a hunt!
 
 1. Here, the user can simply click on the `Start` button to start the hunt.
 
-<table align="center">
-  <tr>
-    <td align="center">
-      <img width="200" alt="Teams Disabled Hunt Details" src="https://github.com/user-attachments/assets/829c5f65-690f-4054-bc59-9da388d1e609" />
-      <br>
-      <sub><i>Hunt details when teams are disabled</i></sub>
-    </td>
-  </tr>
-</table>
 
 ### B. Teams Enabled
 
@@ -95,15 +84,16 @@ If teams are enabled, a user can choose to either create a new team and invite t
 2. The invite code is a secure string, visible to the user only once. The team owner can now either share the QR or copy the string generated. This code is also not exposed on-chain allowing only users that have access to the code to join the team.
 
 
+
 <table align="center">
   <tr>
     <td align="center">
-      <img width="200" alt="Creating a team" src="https://github.com/user-attachments/assets/67f8fbe3-2d33-4528-861f-e39627c1afe5" />
+      <img width="200" alt="Create a Team" src="https://github.com/user-attachments/assets/e731d9c5-0066-4c66-8df1-539c06c16d94" />
       <br>
-      <sub><i>Creating a team</i></sub>
+      <sub><i>Create a Team</i></sub>
     </td>
     <td align="center">
-      <img width="200" alt="Team invite code & QR" src="https://github.com/user-attachments/assets/0d40e077-7dee-4c80-91b5-2fc7e1eb4c2b" />
+      <img width="200" alt="Team invite code & QR" src="https://github.com/user-attachments/assets/521cdd29-42d6-4583-a020-cc967df19311" />
       <br>
       <sub><i>Team invite code & QR</i></sub>
     </td>
@@ -118,15 +108,17 @@ If teams are enabled, a user can choose to either create a new team and invite t
 3. Click on the `Join Team` button. This will verify the invite and join the team. Once joined, the user can see their team details. 
 4. Repeat this process until the maximum capacity allowed by the hunt creator.
 
+
+
 <table align="center">
   <tr>
     <td align="center">
-      <img width="200" alt="Creating a team" src="https://github.com/user-attachments/assets/6862e124-d88b-45e9-a030-8eab604244a8" />
+      <img width="200" alt="Creating a team" src="https://github.com/user-attachments/assets/a1a24bc6-826b-4e30-87e3-fb7df66cda31" />
       <br>
       <sub><i>Joining a team</i></sub>
     </td>
     <td align="center">
-      <img width="200" alt="Team Details" src="https://github.com/user-attachments/assets/24d8327a-e1b5-4a90-b4a6-c4cb55670283" />
+      <img width="200" height="430" alt="Team Details" src="https://github.com/user-attachments/assets/4b91b416-0c73-400c-a272-5c0c7d68a6fb" />
       <br>
       <sub><i>Team details after joining a team</i></sub>
     </td>
@@ -139,21 +131,28 @@ If teams are enabled, a user can choose to either create a new team and invite t
 
 1. Click on the `Start Hunt` button to begin the hunt.
 2. Make sure to allow location services access to the browser when invoked. If you are not prompted to do so, visit the Settings app of the phone to allow precise location access to the browser.
-2. The generated clue will be visible. The clue number on the top right indicates the current clue and the total number of clues in the hunt.
-3. Move to the guessed location as per the clue details and click on `Verify Location`. This will decrypt the clue answer and match it with the user's coordinate. The answer will be valid within a certain proximity limit (currently set to 100m).
-4. The user will get upto 6 attempts (configurable) to solve each clue.
-5. Repeat the process until all clues are solved.
-6. Once all the clues are solved, the users will be granted rewards based on the True Network score. Reward distribution is currently assumed to happen offline and will be worked on in the 2nd milestone.
+3. The generated clue will be visible. The clue number on the top right indicates the current clue and the total number of clues in the hunt.
+4. Move to the guessed location as per the clue details and click on `Verify Location`. This will decrypt the clue answer and match it with the user's coordinate. The answer will be valid within a certain proximity limit (currently set to 100m).
+5. The user will get upto 6 attempts (configurable) to solve each clue.
+6. Repeat the process until all clues are solved.
+7. You can also check the Leaderboard by clicking on the chart icon on the top right of the Clue screen. Teams are ranked based on a score. Score = (Time in minutes) + (Attempts × 5). Lower scores rank higher after number of clues solved.
+8. Once all the clues are solved, the users will be granted rewards based on the score for each team. Reward distribution is currently assumed to happen offline and will be worked on in the 2nd milestone.
+
 
 <table align="center">
   <tr>
     <td align="center">
-      <img width="200" alt="Creating a team" src="https://github.com/user-attachments/assets/fd971fb3-c23f-44ed-99ad-1a8235fa577c" />
+      <img width="200" alt="Solving a clue" src="https://github.com/user-attachments/assets/23222c6c-9e36-4c69-a94d-f3e3f45a3dc4" />
       <br>
       <sub><i>Solving a Clue</i></sub>
     </td>
     <td align="center">
-      <img width="200" alt="Team Details" src="https://github.com/user-attachments/assets/1c3bdad1-b913-495f-a009-fdf998fd65193" />
+      <img width="200" alt="Leaderboard" src="https://github.com/user-attachments/assets/a50f568a-82dc-4e3c-a02c-959deb8ab20f" />
+      <br>
+      <sub><i>Leaderboard</i></sub>
+    </td>
+    <td align="center">
+      <img width="200" height="422" alt="Hunt End" src="https://github.com/user-attachments/assets/18787f4b-6208-4d79-a459-cb2633b64600" />
       <br>
       <sub><i>Successful completion of a hunt</i></sub>
     </td>
