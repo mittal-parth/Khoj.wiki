@@ -53,7 +53,7 @@ You have now successfully created a hunt!
 <table align="center">
   <tr>
     <td align="center">
-      <img width="200" alt="Hunts" src="https://github.com/user-attachments/assets/b496a077-79d8-406b-bbb1-197ead114b75" />
+      <img width="200" alt="Hunts" src="https://github.com/user-attachments/assets/8d0553e1-3831-4c39-b012-f706e54cda67" />
       <br>
       <sub><i>Discover Hunts</i></sub>
     </td>
