@@ -162,5 +162,4 @@ If teams are enabled, a user can choose to either create a new team and invite t
 <hr/>
 
 Feel free to leave any feedback by opening an issue. We would love to hear you! ⭐ 
-<img width="1647" height="813" alt="main-diagram" src="https://github.com/user-attachments/assets/48b49b99-f1ea-41c1-a783-9419cc361453" />
 
