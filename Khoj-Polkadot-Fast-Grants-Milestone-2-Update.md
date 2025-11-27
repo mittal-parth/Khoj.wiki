@@ -131,62 +131,93 @@ In this update, we have focused on improving the UX, fixing issues that were rep
   </tbody>
 </table>
 
-## Clue Sync Middleware
+## Tracking Clue Progress & Sync Middleware
 
-After the implementation of [team based gameplays](https://github.com/mittal-parth/Khoj/pull/63), we had one important pending issue from milestone 1 - syncing of the progress across team members.
+### Problem 
 
-A critical issue emerged during testing: team members could get out of sync, with some seeing solved clues while others didn't. We also needed to prevent "clue hopping" - accessing clues out of sequence.
+- After the implementation of [team based gameplays](https://github.com/mittal-parth/Khoj/pull/63), we had one important pending issue from milestone 1 - maintaining the team's clue progress, sync it with other team members and prevent clue hoppping. [#67](https://github.com/mittal-parth/Khoj/issues/67)
+- Previously, it was just UI tricks. When the user solves a clue, we rendered the next clue. If they completed, we moved to HuntEnd.
+- But there was no tracking as such for this. If the user goes back to Hunts.tsx, they had to restart the hunt again from clue 1 which is not ideal. If one of the team members solved a clue, the other team member(s) would also have to solve them to move to the next clue - there was no sync.
+- Clues are not managed on chain so if we had to update state on-chain, we would have to sign a transaction. But we needed a gasless way of doing this as _trying to solve a clue_ should _not_ involve any transaction signing - that is bad UX.
+- We also needed to prevent "clue hopping" - accessing clues out of sequence by simply altering the URL.
 
-### The Problem
+### Solution
 
-- Team member A solves clue 2
-- Team member B refreshes but still sees clue 1
-- Team member C tries to jump directly to clue 3
+#### Part 1: Track Progress
+TLDR: [Sign Protocol](https://docs.sign.global/) Attestations
 
-### The Solution
+- Whenever a user solves a clue correctly, we create an attestation on their behalf. The [schema of the attestation](https://github.com/mittal-parth/Khoj/blob/main/backend/src/services/sign-protocol.js#L52-L65) is as follows:
 
-We implemented a **progress sync middleware** that:
+  ```js
+  // Schema definition for clue solving attestations (when a clue is successfully solved)
+  const CLUE_SCHEMA = {
+    name: "Khoj Clue Solve",
+    description: "Attestation for when a team solves a clue in a Khoj hunt",
+    data: [
+      { name: "teamIdentifier", type: "string" }, // Team number for teams and user wallet address for solo players
+      { name: "huntId", type: "uint256" },
+      { name: "clueIndex", type: "uint256" }, // 1-based indexing
+      { name: "teamLeaderAddress", type: "address" },
+      { name: "solverAddress", type: "address" }, // exactly which team member solved the clue
+      { name: "timeTaken", type: "uint256" }, // Time taken to solve in seconds
+      { name: "attemptCount", type: "uint256" }, // how many attempts did they take to solve the clue
+      { name: "chainId", type: "uint256" },
+    ],
+  };
+  ```
+  
+- The attestation is created using a pre-funded wallet of ours. This is for 2 reasons:
+  1. UX. Users don't need to sign a transaction or pay for gas.
+  2. We honor only those attestations that come from our wallet. This will prevent anyone from attesting with the same schema (publicly visible on Sign Explorer) and messing around with the progress.
+- We use [_hybrid attestations_](https://docs.sign.global/for-builders/advanced-topics/hybrid-attestations) with only the metadata onchain and data on IPFS / Arweave, for fast retrievals. 
+- For users who are not in any team (for both teams disabled and teams enabled hunts), we use their wallet address as the `teamIdentifier`. Rest of the logic remains the same.
 
-1. Validates clue access before allowing verification
-2. Syncs progress across team members automatically
-3. Redirects users to the correct clue if they're out of sync
+[Example attestations](https://scan.sign.global/schema/SPS_0JP2VCl6kNmPRu3eD54oK)
 
-The middleware runs:
-- Before verification - prevents solving wrong clues
-- On clue page load - syncs progress automatically
-- On manual sync - "Sync Progress" button for teams
+#### Part 2: Progress Sync Middleware
 
-Progress is fetched from Sign Protocol attestations, ensuring a single source of truth. The backend endpoint `/progress/:huntId/:teamIdentifier` queries all solve attestations and returns the latest solved clue index.
+- Now that we had our source of truth for clue progress ready, we could query attestations and sync the team members. 
+- Sign allows to query based on a given _index_, like a _where_ clause. This was the main reason as to why we migrated from True Network attestations - they currently do not allow querying attestations with clauses / indices.
+  ```js
+      // Query attestations using the schema ID and indexing value pattern    
+    const result = await indexService.queryAttestationList({
+      schemaId,
+      page: 1,
+      mode: 'offchain',
+      // this is important as we should not respect any other attestations made even for the same schema by other users
+      registrant: process.env.SIGN_WALLET_PUBLIC_ADDRESS,
+      indexingValue: getIndexingValue(huntId, chainId, contractAddress)
+    });
+  ```
+- The index here looks like: `khoj-chain-${chainId}-hunt-${huntId}-{contractAddress}` giving all attestations for a given hunt.
+  - The chainID is added to prevent attestations from interfering with hunts on different chains.
+  - contractAddress contains the last three letters of the contract to prevent interference across contract deployments on the same chain.
 
-## Leaderboard using Sign Protocol
+- We implemented a _progress sync middleware_ that:
 
-One of the most requested features was a **live leaderboard** showing team progress during hunts. We implemented this using Sign Protocol attestations for a decentralized, tamper-proof solution.
+  1. Validates clue access before allowing verification
+  2. Syncs progress across team members automatically
+  3. Redirects users to the correct clue if they're out of sync
+
+- This middleware runs:
+  - Before verification - prevents solving wrong clues
+  - On clue page load - syncs progress automatically
+  - On manual sync - "Sync Progress" button for teams
+
+
+## Leaderboard
+
+- Having implemented a source of truth for clue progress, we were in a position to _display_ this progress across teams to add to the excitement of the game.
+- Using attestations was taken as a design choice, while keeping a leaderboard in mind.
+  - A leaderboard needs fast updation and querying.
+  - But we didn't want to introduce a centralized DB.
+  - With hybrid attestations, we were able to achieve both of the above.
 
 ### Architecture
 
-When a team solves a clue, we create an attestation on their behalf using a pre-funded wallet. This approach:
-- **No user signatures required** - seamless UX
-- **Tamper-proof** - only attestations from our wallet are honored
-- **Fast retrieval** - off-chain storage with efficient indexing
 
-### Attestation Schema
 
-```javascript
-const CLUE_SCHEMA = {
-  name: "Khoj Clue Solve",
-  description: "Attestation for when a team solves a clue in a Khoj hunt",
-  data: [
-    { name: "teamIdentifier", type: "string" },
-    { name: "huntId", type: "uint256" },
-    { name: "clueIndex", type: "uint256" },
-    { name: "teamLeaderAddress", type: "address" },
-    { name: "solverAddress", type: "address" },
-    { name: "timeTaken", type: "uint256" },
-    { name: "attemptCount", type: "uint256" },
-    { name: "chainId", type: "uint256" },
-  ],
-};
-```
+
 
 ### Ranking Algorithm
 
@@ -198,21 +229,7 @@ The leaderboard uses a two-tier ranking system:
    - Optimized for 5-15 minute clue solving times
    - Lower score ranks higher
 
-```javascript
-// Calculate combined score
-const retries = team.totalAttempts - cluesCompleted;
-const combinedScore = team.totalTimeTaken + (retries * 5);
-
-// Sort: Primary by clues (desc), Secondary by score (asc)
-leaderboard.sort((a, b) => {
-  if (a.cluesCompleted !== b.cluesCompleted) {
-    return b.cluesCompleted - a.cluesCompleted;
-  }
-  return a.combinedScore - b.combinedScore;
-});
-```
-
-The leaderboard is queryable via `/leaderboard/:huntId` endpoint, which fetches all attestations for a hunt using indexed queries. Solo users (not in teams) use their wallet address as the `teamIdentifier`, ensuring fair competition for all participants.
+The leaderboard is queryable via `/leaderboard/:huntId` endpoint, which fetches all attestations for a hunt using indexed queries.
 
 
 ## Team Wise Huddles
