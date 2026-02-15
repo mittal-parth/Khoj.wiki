@@ -2,7 +2,7 @@
 
 This page covers all the features and how to instructions.
 
-- You can follow the guide by visiting the current live deployment here: [khoj-alpha.netlify.app](https://khoj-alpha.netlify.app/)
+- You can follow the guide by visiting: [playkhoj.com](https://playkhoj.com/)
 - Khoj is a mobile-first web app. All features are best enjoyed on phones except for creating a hunt, which is easier on the desktop.
 
 ## 📝 Create a Hunt
@@ -41,7 +41,7 @@ You have now successfully created a hunt!
 
 ## 💎 Explore hunts & Register
 
-1. Head back to the base URL ([khoj-alpha.netlify.app](https://khoj-alpha.netlify.app/) here)
+1. Head back to the base URL [playkhoj.com](https://playkhoj.com/)
 2. Make sure you have connected your wallet. If not, go ahead and connect it. Feel free to choose an existing provider or login with a social provider like Google.
 3. You should see all the available hunts with details such the name, description, timeline, number of participants and whether the hunt supports teams or not. 
 4. Depending on the conditions, a hunt can have the following states visible:
