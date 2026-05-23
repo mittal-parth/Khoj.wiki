@@ -6,7 +6,7 @@ In this update, we have focused on improving the UX, fixing issues that were rep
 
 ## 1. Neobrutalism UI Revamp
 
-- We completely redesigned Khoj's user interface with a **neobrutalism** aesthetic. Although, this was not part of the deliverable, we wanted a more , playful and consistent UI.
+- We completely redesigned Khoj's user interface with a **neobrutalism** aesthetic. Although, this was not part of the deliverable, we wanted a more, playful and consistent UI.
 - The [neobrutalism.dev](https://www.neobrutalism.dev/) library has been used to implement the styling. 
 - Components have been re-written to respect the new styling - remove the custom made adhoc components, integrate pre-defined components from shadcn as much as possible, while keeping the overall skeleton similar. [PR](https://github.com/mittal-parth/Khoj/pull/146)
 
@@ -177,7 +177,7 @@ TLDR: [Sign Protocol](https://docs.sign.global/) Attestations
 #### Part 2: Progress Sync Middleware
 
 - Now that we had our source of truth for clue progress ready, we could query attestations and sync the team members. 
-- Sign allows to query based on a given _index_, like a _where_ clause. This was the main reason as to why we migrated from True Network attestations - they currently do not allow querying attestations with clauses / indices.
+- Sign allows to query based on a given _index_, like a _where_ clause. This was the main reason as to why we migrated from [True Network](https://truenetwork.io/) attestations - they currently do not allow querying attestations with clauses / indices.
   ```js
       // Query attestations using the schema ID and indexing value pattern    
     const result = await indexService.queryAttestationList({
